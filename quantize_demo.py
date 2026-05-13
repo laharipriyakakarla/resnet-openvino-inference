@@ -8,7 +8,7 @@ import nncf
 ie = Core()
 ov_model = ie.read_model("resnet50.onnx")
 
-# Create a small calibration dataset (random — good enough for demo)
+# Create a small calibration dataset
 def calibration_dataset():
     for _ in range(30):
         yield {"input": np.random.randn(1, 3, 224, 224).astype(np.float32)}
